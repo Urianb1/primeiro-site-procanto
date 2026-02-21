@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>PROCANTO - Lista de Chamada</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <img src="img/pro01.jpg" class="logo">
+
+    <div>
+        <h1>Sistema de Lista de Chamada</h1>
+        <p class="subtitulo">
+            Gerencie a frequência e o status dos alunos
+        </p>
+    </div>
+</div>
+
+<!-- CONFIGURAÇÃO -->
+<div class="box">
+<h2>Configuração das Aulas</h2>
+
+<label>Mês:</label>
+<select id="mes" onchange="configurarCalendario()">
+<option value="0">Janeiro</option>
+<option value="1">Fevereiro</option>
+<option value="2">Março</option>
+<option value="3">Abril</option>
+<option value="4">Maio</option>
+<option value="5">Junho</option>
+<option value="6">Julho</option>
+<option value="7">Agosto</option>
+<option value="8">Setembro</option>
+<option value="9">Outubro</option>
+<option value="10">Novembro</option>
+<option value="11">Dezembro</option>
+</select>
+
+<label>Ano:</label>
+<input type="number" id="ano" value="2026"
+onchange="configurarCalendario()">
+
+<p>Total de aulas (sábados):
+<strong id="totalAulas">0</strong></p>
+
+<h3>Sábados do mês</h3>
+<div id="sabadosContainer" class="sabados"></div>
+
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<h3>Total de Alunos</h3>
+<span id="total">0</span>
+</div>
+
+<div class="card">
+<h3>Alunos Exemplares</h3>
+<span id="exemplares">0</span>
+</div>
+
+<div class="card">
+<h3>Aprovados</h3>
+<span id="aprovados">0</span>
+</div>
+
+<div class="card">
+<h3>Reprovados</h3>
+<span id="reprovados">0</span>
+</div>
+
+</div>
+
+<!-- ADICIONAR -->
+<div class="box">
+<h2>Adicionar Aluno</h2>
+
+<input type="text" id="nomeAluno"
+placeholder="Nome completo do aluno">
+
+<button onclick="adicionarAluno()">Adicionar</button>
+</div>
+
+<!-- LISTA -->
+<div class="box">
+<h2>Lista de Chamada</h2>
+
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Faltas</th>
+<th>Frequência</th>
+<th>Status</th>
+<th>Ações</th>
+</tr>
+</thead>
+
+<tbody id="listaAlunos"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
